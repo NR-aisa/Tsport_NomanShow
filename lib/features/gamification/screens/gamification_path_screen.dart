@@ -103,9 +103,26 @@ class _GamificationPathScreenState extends State<GamificationPathScreen> with Ti
     return ThemeScope(
       builder: (context, isDark) {
         return Scaffold(
-          backgroundColor: isDark ? AppColors.darkObsidianElevated : AppColors.lightCanvasBg,
+          backgroundColor: isDark ? const Color(0xFF080A0F) : AppColors.lightCanvasBg,
           body: Stack(
             children: [
+              if (isDark)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          center: const Alignment(0.0, -0.15),
+                          radius: 0.85,
+                          colors: [
+                            const Color(0xFF10B981).withValues(alpha: 0.06),
+                            Colors.transparent,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ArenaBackdrop(
                 child: SafeArea(
             bottom: false,

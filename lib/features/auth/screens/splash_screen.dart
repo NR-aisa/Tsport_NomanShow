@@ -15,6 +15,7 @@ import '../../../shared/widgets/desktop_dock_rail.dart';
 import '../../../shared/widgets/desktop_web_header.dart';
 import '../../../core/theme/viewport_controller.dart';
 import '../widgets/desktop_web_sections.dart';
+import '../../gamification/screens/gamification_path_screen.dart';
 import '../../display/screens/display_leaderboard_screen.dart';
 import '../../landing/screens/arena_landing_screen.dart';
 
@@ -180,6 +181,8 @@ class _SplashScreenState extends State<SplashScreen> {
           onBackToCommand: () => _onNavChange('command'),
           onChallengeTap: () => _onNavChange('challenge'),
         );
+      case 'path':
+        return const GamificationPathScreen();
       case 'passes':
         return DesktopWebSections.buildPassesSection(
           context,

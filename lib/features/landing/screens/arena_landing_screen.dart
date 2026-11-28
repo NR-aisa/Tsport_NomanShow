@@ -1514,23 +1514,30 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
     VoidCallback? onTap,
     String? ctaLabel,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: luxuryCard,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.08),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
+    return SoftHoverButton(
+      onTap: onTap ?? widget.onWalkInTap,
+      builder: (context, isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOutCubic,
+          decoration: BoxDecoration(
+            color: isHovered ? luxuryCardElevated : luxuryCard,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: isHovered
+                  ? Colors.white.withValues(alpha: 0.24)
+                  : Colors.white.withValues(alpha: 0.08),
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isHovered ? 0.35 : 0.25),
+                blurRadius: isHovered ? 22 : 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: ClipRRect(
+          child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1690,6 +1697,8 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
           ],
         ),
       ),
+        );
+      },
     );
   }
 

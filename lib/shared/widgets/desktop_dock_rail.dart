@@ -135,6 +135,12 @@ class DesktopDockRail extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           _buildNavItem(
+            id: 'path',
+            icon: Icons.route_rounded,
+            label: 'The Path',
+          ),
+          const SizedBox(height: 4),
+          _buildNavItem(
             id: 'passes',
             icon: Icons.credit_card_rounded,
             label: 'Arena Passes',
