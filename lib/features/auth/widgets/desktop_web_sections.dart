@@ -4182,14 +4182,14 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
 
     return Container(
       color: canvasBg,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // 1. HERO CARD (DYNAMICALLY UPDATES ON TABLE HOVER)
+            // 1. HERO CARD (COMPACT, FITS ABOVE FOLD)
             Container(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               decoration: BoxDecoration(
                 color: cardBg,
                 borderRadius: BorderRadius.circular(16),
@@ -4198,30 +4198,30 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
               child: Row(
                 children: [
                   Expanded(
-                    flex: 5,
+                    flex: 6,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'Good evening, Alman',
-                          style: TextStyle(color: textMuted, fontSize: 13),
+                          style: TextStyle(color: textMuted, fontSize: 12),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 2),
                         Text(
                           '6 of 10 tables free',
                           style: TextStyle(
                             color: textPrimary,
-                            fontSize: 30,
+                            fontSize: 26,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.5,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 4),
                         Text(
                           '${activeTable.$1} · ${activeTable.$2} (${activeTable.$3})',
-                          style: TextStyle(color: textMuted, fontSize: 13),
+                          style: TextStyle(color: textMuted, fontSize: 12.5),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 14),
                         Row(
                           children: [
                             MouseRegion(
@@ -4232,7 +4232,7 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
                                 onTap: widget.onWalkInTap,
                                 child: AnimatedContainer(
                                   duration: const Duration(milliseconds: 150),
-                                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                                   decoration: BoxDecoration(
                                     color: _playNowHovered
                                         ? emerald
@@ -4245,14 +4245,14 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
                                       color: _playNowHovered
                                           ? Colors.white
                                           : (isDark ? Colors.black : Colors.white),
-                                      fontSize: 13.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: 10),
                             MouseRegion(
                               cursor: SystemMouseCursors.click,
                               onEnter: (_) => setState(() => _bookHovered = true),
@@ -4261,7 +4261,7 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
                                 onTap: () => widget.onTabChanged('radar'),
                                 child: AnimatedContainer(
                                   duration: const Duration(milliseconds: 150),
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+                                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                                   decoration: BoxDecoration(
                                     color: _bookHovered
                                         ? (isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFF1F5F9))
@@ -4275,7 +4275,7 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
                                     'Book a table',
                                     style: TextStyle(
                                       color: textPrimary,
-                                      fontSize: 13.5,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -4287,81 +4287,71 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 24),
-                  // Crisp Dynamic Table Graphic
+                  const SizedBox(width: 20),
+                  // Sleek Mobile-Style HUD Preview Card
                   Expanded(
-                    flex: 5,
+                    flex: 4,
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 180),
-                      height: 165,
+                      height: 118,
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF14533B),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: activeTable.$4, width: 2),
+                        color: isDark ? const Color(0xFF0C0F17) : const Color(0xFFF8FAFC),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: activeTable.$4.withValues(alpha: 0.5), width: 1.5),
                       ),
-                      child: Stack(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Center(
-                            child: Container(
-                              height: 1.5,
-                              color: Colors.white.withValues(alpha: 0.65),
-                            ),
-                          ),
-                          Center(
-                            child: Container(
-                              width: 3,
-                              color: Colors.white.withValues(alpha: 0.9),
-                            ),
-                          ),
-                          Positioned(
-                            left: 95,
-                            top: 54,
-                            child: Container(
-                              width: 14,
-                              height: 14,
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFF59E0B),
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            left: 14,
-                            top: 12,
-                            child: Text(
-                              'Table ${activeTable.$1.replaceAll('T0', '').replaceAll('T', '')} · ${activeTable.$2}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            right: 12,
-                            top: 10,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.45),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
                                 children: [
-                                  Icon(Icons.circle, color: activeTable.$4, size: 7),
+                                  Icon(Icons.circle, color: activeTable.$4, size: 8),
                                   const SizedBox(width: 6),
                                   Text(
-                                    activeTable.$3,
-                                    style: const TextStyle(
-                                      color: Colors.white,
+                                    '${activeTable.$1} · ${activeTable.$3.toUpperCase()}',
+                                    style: TextStyle(
+                                      color: activeTable.$4,
                                       fontSize: 11,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.5,
                                     ),
                                   ),
                                 ],
                               ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: emerald.withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: const Text(
+                                  '60 FPS HUD',
+                                  style: TextStyle(
+                                    color: emerald,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Text(
+                            activeTable.$2,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: textPrimary,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
                             ),
+                          ),
+                          Text(
+                            activeTable.$5 ? 'Tap Play now to claim this table' : 'Live telemetry & AI smash radar active',
+                            style: TextStyle(color: textMuted, fontSize: 11.5),
                           ),
                         ],
                       ),
@@ -4371,7 +4361,7 @@ class _HomeDashboardViewState extends State<_HomeDashboardView> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 14),
 
             // 2. TABLES (5x2 GRID) + ARENA PASSES & MEMBERSHIP
             Row(

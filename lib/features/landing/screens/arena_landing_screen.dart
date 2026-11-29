@@ -597,6 +597,14 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                   color: Colors.white,
                   height: 1.12,
                   letterSpacing: -0.5,
+                ).copyWith(
+                  shadows: [
+                    Shadow(
+                      color: Colors.black.withValues(alpha: 0.75),
+                      blurRadius: 16,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
               ),
               TextSpan(
@@ -607,6 +615,14 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                   color: const Color(0xFFFF5C38),
                   height: 1.12,
                   letterSpacing: -0.5,
+                ).copyWith(
+                  shadows: [
+                    Shadow(
+                      color: Colors.black.withValues(alpha: 0.75),
+                      blurRadius: 16,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -1160,22 +1176,7 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                         'No reception desk, no queues, no phone bookings. Complete autonomy from parking lot to match point.',
                   ),
                   SizedBox(height: isMobile ? 28 : 40),
-                  if (isDesktop)
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(child: card1),
-                          const SizedBox(width: 14),
-                          Expanded(child: card2),
-                          const SizedBox(width: 14),
-                          Expanded(child: card3),
-                          const SizedBox(width: 14),
-                          Expanded(child: card4),
-                        ],
-                      ),
-                    )
-                  else if (isTablet)
+                  if (isDesktop || isTablet)
                     Column(
                       children: [
                         IntrinsicHeight(
@@ -1773,12 +1774,18 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
 
                 const SizedBox(height: 24),
 
-                // 10 Tables Grid
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: List.generate(10, (index) {
+                // 10 Tables Grid (4 per row on desktop)
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: 10,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: MediaQuery.sizeOf(context).width >= 900 ? 4 : 2,
+                    crossAxisSpacing: 14,
+                    mainAxisSpacing: 14,
+                    childAspectRatio: MediaQuery.sizeOf(context).width >= 900 ? 1.85 : 1.55,
+                  ),
+                  itemBuilder: (context, index) {
                     final courtNum = index + 1;
                     final courtId = 'T${courtNum.toString().padLeft(2, '0')}';
 
@@ -1872,7 +1879,7 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                         ),
                       ),
                     );
-                  }),
+                  },
                 ),
 
                 const SizedBox(height: 24),
