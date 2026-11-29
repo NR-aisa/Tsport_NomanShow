@@ -181,9 +181,6 @@ class DesktopWebHeader extends StatelessWidget {
           ),
 
           const Spacer(),
-
-          // Buffer for the top-right floating switcher bar
-          const SizedBox(width: 420),
         ],
       ),
     );

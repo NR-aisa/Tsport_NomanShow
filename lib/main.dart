@@ -155,7 +155,9 @@ class _JomnittakuAppState extends State<JomnittakuApp> {
                   ),
 
                   // Floating Presentation Switcher Bar (Top Right, Collapsible)
-                  Positioned(
+                  // Top-right floating switcher bar removed per user request
+                  if (false)
+                    Positioned(
                     top: 14,
                     right: 20,
                     child: AnimatedSwitcher(

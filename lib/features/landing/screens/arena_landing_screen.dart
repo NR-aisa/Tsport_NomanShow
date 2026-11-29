@@ -1732,11 +1732,15 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
             ),
             child: Column(
               children: [
-                // Top Telemetry Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Top Telemetry Header (wraps cleanly on mobile)
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 8,
                   children: [
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
                           Icons.radar_rounded,
@@ -1744,13 +1748,15 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                           color: luxuryVoltEmerald,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          'OPTICAL RADAR: 6 FREE • 3 IN PLAY • 1 RESERVED',
-                          style: AppTypography.ui(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            letterSpacing: 0.6,
+                        Flexible(
+                          child: Text(
+                            'OPTICAL RADAR: 6 FREE • 3 IN PLAY • 1 RESERVED',
+                            style: AppTypography.ui(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                              letterSpacing: 0.6,
+                            ),
                           ),
                         ),
                       ],
@@ -1772,18 +1778,18 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                   ],
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
 
-                // 10 Tables Grid (4 per row on desktop)
+                // 10 Tables Grid (4 per row on desktop, 2 per row on mobile)
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: 10,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: MediaQuery.sizeOf(context).width >= 900 ? 4 : 2,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
-                    childAspectRatio: MediaQuery.sizeOf(context).width >= 900 ? 1.85 : 1.55,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: MediaQuery.sizeOf(context).width >= 900 ? 3.0 : 1.9,
                   ),
                   itemBuilder: (context, index) {
                     final courtNum = index + 1;
