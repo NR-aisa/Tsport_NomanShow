@@ -2637,7 +2637,7 @@ class _DesktopPassesView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 980),
+            constraints: const BoxConstraints(maxWidth: 1240),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -2684,7 +2684,7 @@ class _DesktopPassesView extends StatelessWidget {
 
                 // 1. TOP COMPACT ACCOUNT & SMART RFID WALLET BAR
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                   decoration: BoxDecoration(
                     color: cardBg,
                     borderRadius: BorderRadius.circular(14),
@@ -2929,7 +2929,7 @@ class _DesktopPassesView extends StatelessWidget {
   }) {
     const emerald = Color(0xFF10B981);
     return Container(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
         color: cardBg,
         borderRadius: BorderRadius.circular(16),

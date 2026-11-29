@@ -400,10 +400,11 @@ class _GamificationPathScreenState extends State<GamificationPathScreen> with Ti
   // TAB 1: THE WINDING PROGRESSION PATH VIEW
   // ==========================================
   Widget _buildThePathView() {
-    return SingleChildScrollView(
+    return LayoutBuilder(
       key: const ValueKey('path_view'),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      child: Column(
+      builder: (context, constraints) {
+        final isDesktop = constraints.maxWidth >= 860;
+        final pathColumn = Column(
         children: [
           // Section 3 Unit Banner (From Duolingo Image 1)
           Container(
@@ -560,7 +561,232 @@ class _GamificationPathScreenState extends State<GamificationPathScreen> with Ti
             ],
           ),
         ],
-      ),
+      );
+
+        if (!isDesktop) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: pathColumn,
+          );
+        }
+
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1240),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 58,
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF151821),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+                      ),
+                      child: pathColumn,
+                    ),
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    flex: 42,
+                    child: _buildDesktopPathSidebar(context),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildDesktopPathSidebar(BuildContext context) {
+    const cardBg = Color(0xFF151821);
+    final borderCol = Colors.white.withValues(alpha: 0.08);
+    const emerald = Color(0xFF10B981);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            color: cardBg,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: emerald.withValues(alpha: 0.35)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: emerald.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      'ACTIVE NODE • 02',
+                      style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: emerald, letterSpacing: 0.6),
+                    ),
+                  ),
+                  Text(
+                    '+200 XP',
+                    style: AppTypography.ui(fontSize: 12, fontWeight: FontWeight.w900, color: const Color(0xFFF59E0B)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(
+                '200 XP Challenge Match',
+                style: AppTypography.ui(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Play a ranked 1v1 set at 3 Damansara (Level 2) to unlock the Loot Chest and advance toward Platinum.',
+                style: AppTypography.ui(fontSize: 12.5, color: const Color(0xFF8A94A6), height: 1.45),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Matchmaking queued for 02. 200 XP Challenge!'),
+                        backgroundColor: emerald,
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: const Color(0xFF090B10),
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                  child: Text(
+                    'Start Match (+200 XP) →',
+                    style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w900, color: const Color(0xFF090B10)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: cardBg,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: borderCol),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'PLATINUM DIVISION PROGRESS',
+                style: AppTypography.ui(fontSize: 10.5, fontWeight: FontWeight.w800, color: const Color(0xFF8A94A6), letterSpacing: 0.7),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('1,240 / 1,500 XP', style: AppTypography.ui(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white)),
+                  Text('83%', style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w800, color: emerald)),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: const LinearProgressIndicator(
+                  value: 0.83,
+                  minHeight: 7,
+                  backgroundColor: Color(0xFF1E2433),
+                  valueColor: AlwaysStoppedAnimation<Color>(emerald),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1B2030),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('5 Days', style: AppTypography.ui(fontSize: 14, fontWeight: FontWeight.w900, color: Colors.white)),
+                          Text('Venue Streak', style: AppTypography.ui(fontSize: 11, color: const Color(0xFF8A94A6))),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1B2030),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('25 Energy', style: AppTypography.ui(fontSize: 14, fontWeight: FontWeight.w900, color: Colors.white)),
+                          Text('Ready to Play', style: AppTypography.ui(fontSize: 11, color: const Color(0xFF8A94A6))),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: cardBg,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: borderCol),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.emoji_events_rounded, size: 19, color: Color(0xFFF59E0B)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('NEXT: 04. Division Boss Gate', style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white)),
+                    Text('Unlocks Champion Arena (RM 200+)', style: AppTypography.ui(fontSize: 11.5, color: const Color(0xFF8A94A6))),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -799,204 +1025,240 @@ class _GamificationPathScreenState extends State<GamificationPathScreen> with Ti
   // TAB 2: DAILY & FRIEND QUESTS VIEW
   // ==========================================
   Widget _buildQuestsView() {
-    return SingleChildScrollView(
-      key: const ValueKey('quests_view'),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Quests Amethyst Banner (From Duolingo Image 2)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppColors.amethystPurple,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: const [
-                BoxShadow(color: AppColors.slate600, offset: Offset(0, 5), blurRadius: 0),
-              ],
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    return ThemeScope(
+      builder: (context, isDark) {
+        final cardBg = isDark ? const Color(0xFF151821) : Colors.white;
+        final borderCol = isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE2E8F0);
+        final textPrimary = isDark ? Colors.white : const Color(0xFF0F172A);
+        final textSecondary = isDark ? const Color(0xFF8A94A6) : const Color(0xFF64748B);
+        const emerald = Color(0xFF10B981);
+
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final isDesktop = constraints.maxWidth >= 820;
+
+            final friendQuestCard = Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: borderCol),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'VENUE QUESTS & EXPEDITIONS',
-                        style: AppTypography.ui(fontSize: 11, fontWeight: FontWeight.w900, color: Colors.white70),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: isDark ? 0.05 : 0.08),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          'FRIEND QUEST • 4 DAYS LEFT',
+                          style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: textSecondary, letterSpacing: 0.6),
+                        ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Complete Quests to Win Chests & XP!',
-                        style: AppTypography.ui(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white),
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: emerald.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: const Icon(Icons.card_giftcard_rounded, size: 17, color: emerald),
                       ),
                     ],
                   ),
-                ),
-                const Text('💎', style: TextStyle(fontSize: 36)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // Friend Quest Card (From Image 2)
-          Text(
-            'FRIEND QUEST · 4 DAYS LEFT',
-            style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.textSecondary, letterSpacing: 0.8),
-          ),
-          const SizedBox(height: 8),
-
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: AppColors.paddleBlack,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.slate600, width: 1.5),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Play a match with a Sparring Partner',
-                        style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white),
-                      ),
+                  const SizedBox(height: 14),
+                  Text('Play a match with a Sparring Partner', style: AppTypography.ui(fontSize: 15.5, fontWeight: FontWeight.w800, color: textPrimary)),
+                  const SizedBox(height: 4),
+                  Text('0 / 1 matches completed · Reward: +150 XP & Mystery Chest', style: AppTypography.ui(fontSize: 12, color: textSecondary)),
+                  const SizedBox(height: 14),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: LinearProgressIndicator(
+                      value: 0.05,
+                      minHeight: 6,
+                      backgroundColor: isDark ? const Color(0xFF1E2433) : const Color(0xFFE2E8F0),
+                      valueColor: const AlwaysStoppedAnimation<Color>(emerald),
                     ),
-                    const Text('🎁', style: TextStyle(fontSize: 26)),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: const LinearProgressIndicator(
-                    value: 0.0,
-                    minHeight: 10,
-                    backgroundColor: AppColors.darkObsidianElevated,
-                    valueColor: AlwaysStoppedAnimation(AppColors.voltLime),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text('0 / 1 matches completed', style: AppTypography.ui(fontSize: 10, color: AppColors.textSecondary)),
-                const SizedBox(height: 14),
-
-                TactileButton.primary(
-                  text: '👤+ Find Sparring Partner',
-                  onPressed: () => AppNavigator.toTables(context),
-                  height: 44,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // Daily Quest Card (From Image 2: 10/10 with Pink Progress Bar)
-          Text(
-            'DAILY QUEST · 5 HOURS LEFT',
-            style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.textSecondary, letterSpacing: 0.8),
-          ),
-          const SizedBox(height: 8),
-
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: AppColors.paddleBlack,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.slate600, width: 1.5),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Earn 10 XP at 3 Damansara',
-                            style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white),
-                          ),
-                          const SizedBox(height: 2),
-                          Text('Reward: Blue Arena Loot Chest', style: AppTypography.ui(fontSize: 10, color: AppColors.ittfTableBorder)),
-                        ],
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: _onChestTap,
-                      child: Text(_chestOpened ? '🔓' : '📦', style: const TextStyle(fontSize: 32)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-
-                // Vibrant Duolingo Pink/Ruby Progress Bar
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: const LinearProgressIndicator(
-                    value: 1.0, // 10/10 complete!
-                    minHeight: 12,
-                    backgroundColor: AppColors.darkObsidianElevated,
-                    valueColor: AlwaysStoppedAnimation(AppColors.voltLime),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('10 / 10 XP EARNED', style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w900, color: AppColors.textSecondary)),
-                    Text('COMPLETED ✔', style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w900, color: AppColors.voltLime)),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                GestureDetector(
-                  onTap: _questClaimed
-                      ? null
-                      : () {
-                          setState(() => _questClaimed = true);
-                          _confettiController.play();
-                          ArenaToast.show(
-                            context,
-                            message: 'Reward claimed — Loot Chest added to your profile',
-                            actionLabel: 'Undo',
-                            onAction: () => setState(() => _questClaimed = false),
-                          );
-                        },
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    decoration: BoxDecoration(
-                      color: _questClaimed ? AppColors.darkObsidianElevated : AppColors.voltLime,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Center(
-                      child: Text(
-                        _questClaimed ? 'Claimed ✓ · Reward added to your chest' : 'Claim Reward →',
-                        style: AppTypography.ui(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w900,
-                          color: _questClaimed ? AppColors.voltLime : Colors.white,
+                  if (isDesktop) const Spacer() else const SizedBox(height: 18),
+                  if (isDesktop) const SizedBox(height: 18),
+                  Align(
+                    alignment: isDesktop ? Alignment.centerLeft : Alignment.center,
+                    child: SizedBox(
+                      width: isDesktop ? null : double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Sparring Partner Radar opened — 14 players nearby!'), backgroundColor: emerald),
+                        ),
+                        icon: const Icon(Icons.person_add_alt_1_rounded, size: 15),
+                        label: const Text('Find Sparring Partner'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: isDark ? const Color(0xFF1E2433) : const Color(0xFFF1F5F9),
+                          foregroundColor: textPrimary,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: borderCol)),
                         ),
                       ),
                     ),
                   ),
+                ],
+              ),
+            );
+
+            final dailyQuestCard = Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: emerald.withValues(alpha: 0.35)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: emerald.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          'DAILY QUEST • COMPLETED',
+                          style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: emerald, letterSpacing: 0.6),
+                        ),
+                      ),
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: emerald.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: const Icon(Icons.inventory_2_rounded, size: 17, color: emerald),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text('Earn 10 XP at 3 Damansara', style: AppTypography.ui(fontSize: 15.5, fontWeight: FontWeight.w800, color: textPrimary)),
+                  const SizedBox(height: 4),
+                  Text('10 / 10 XP earned · Reward: Blue Arena Loot Chest', style: AppTypography.ui(fontSize: 12, color: textSecondary)),
+                  const SizedBox(height: 14),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: LinearProgressIndicator(
+                      value: 1.0,
+                      minHeight: 6,
+                      backgroundColor: isDark ? const Color(0xFF1E2433) : const Color(0xFFE2E8F0),
+                      valueColor: const AlwaysStoppedAnimation<Color>(emerald),
+                    ),
+                  ),
+                  if (isDesktop) const Spacer() else const SizedBox(height: 18),
+                  if (isDesktop) const SizedBox(height: 18),
+                  Align(
+                    alignment: isDesktop ? Alignment.centerLeft : Alignment.center,
+                    child: SizedBox(
+                      width: isDesktop ? null : double.infinity,
+                      child: ElevatedButton(
+                        onPressed: _questClaimed
+                            ? null
+                            : () {
+                                setState(() => _questClaimed = true);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Reward Claimed: +1 Blue Arena Loot Chest!'), backgroundColor: emerald),
+                                );
+                              },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: isDark ? Colors.white : const Color(0xFF0F172A),
+                          foregroundColor: isDark ? const Color(0xFF090B10) : Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        ),
+                        child: Text(
+                          _questClaimed ? 'Claimed ✓' : 'Claim Reward →',
+                          style: AppTypography.ui(fontSize: 12.5, fontWeight: FontWeight.w900, color: isDark ? const Color(0xFF090B10) : Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: isDesktop ? 28 : 16, vertical: 20),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1120),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                        decoration: BoxDecoration(
+                          color: cardBg,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: borderCol),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(color: emerald.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(11)),
+                              child: const Icon(Icons.diamond_rounded, size: 20, color: emerald),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('VENUE QUESTS & EXPEDITIONS', style: AppTypography.ui(fontSize: 10.5, fontWeight: FontWeight.w800, color: emerald, letterSpacing: 0.8)),
+                                  const SizedBox(height: 2),
+                                  Text('Complete Quests to Win Chests & XP', style: AppTypography.ui(fontSize: 16.5, fontWeight: FontWeight.w900, color: textPrimary)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      if (isDesktop)
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(child: friendQuestCard),
+                              const SizedBox(width: 18),
+                              Expanded(child: dailyQuestCard),
+                            ],
+                          ),
+                        )
+                      else ...[
+                        friendQuestCard,
+                        const SizedBox(height: 16),
+                        dailyQuestCard,
+                      ],
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-        ],
-      ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
-  // ==========================================
-  // TAB 3: SKILL DRILLS PRACTICE VIEW
-  // ==========================================
   Widget _buildPracticeView() {
     return SingleChildScrollView(
       key: const ValueKey('practice_view'),
