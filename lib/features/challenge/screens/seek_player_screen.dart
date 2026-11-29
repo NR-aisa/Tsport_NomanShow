@@ -30,7 +30,10 @@ class _SeekPlayerScreenState extends State<SeekPlayerScreen> {
         ),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,6 +233,8 @@ class _SeekPlayerScreenState extends State<SeekPlayerScreen> {
               ),
             ),
           ],
+        ),
+      ),
         ),
       ),
     );

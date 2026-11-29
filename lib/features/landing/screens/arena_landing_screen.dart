@@ -1562,9 +1562,10 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            luxuryCard.withValues(alpha: 0.75),
+                            luxuryCard.withValues(alpha: 0.45),
+                            luxuryCard,
                           ],
-                          stops: const [0.65, 1.0],
+                          stops: const [0.35, 0.78, 1.0],
                         ),
                       ),
                     ),
@@ -1789,7 +1790,7 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                     crossAxisCount: MediaQuery.sizeOf(context).width >= 900 ? 4 : 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: MediaQuery.sizeOf(context).width >= 900 ? 3.0 : 1.9,
+                    childAspectRatio: MediaQuery.sizeOf(context).width >= 900 ? 3.0 : 1.35,
                   ),
                   itemBuilder: (context, index) {
                     final courtNum = index + 1;
@@ -2481,20 +2482,20 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
               runSpacing: 12,
               alignment: WrapAlignment.center,
               children: [
-                MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: GestureDetector(
-                    onTap: widget.onWalkInTap,
-                    child: Container(
+                SoftHoverButton(
+                  onTap: widget.onWalkInTap,
+                  builder: (context, isHovered) {
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 28,
                         vertical: 16,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0F172A),
+                        color: isHovered ? const Color(0xFF10B981) : const Color(0xFF0F172A),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFF10B981).withValues(alpha: 0.65),
+                          color: const Color(0xFF10B981).withValues(alpha: isHovered ? 1.0 : 0.65),
                           width: 1.5,
                         ),
                         boxShadow: [
@@ -2513,8 +2514,8 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                           color: Colors.white,
                         ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
                 MouseRegion(
                   cursor: SystemMouseCursors.click,
