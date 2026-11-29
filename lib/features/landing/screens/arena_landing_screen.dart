@@ -1364,8 +1364,10 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                 children: [
                   // Row 1: Midnight Owl Culture + 90 sen pass
                   isDesktop
-                      ? Row(
-                          children: [
+                      ? IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
                             Expanded(
                               flex: 58,
                               child: _buildBentoCard(
@@ -1397,7 +1399,8 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                               ),
                             ),
                           ],
-                        )
+                        ),
+                      )
                       : Column(
                           children: [
                             _buildBentoCard(
@@ -1431,8 +1434,10 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
 
                   // Row 2: 1v1 Challenge Pot + ITTF Olympic standard
                   isDesktop
-                      ? Row(
-                          children: [
+                      ? IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
                             Expanded(
                               flex: 42,
                               child: _buildBentoCard(
@@ -1465,7 +1470,8 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                               ),
                             ),
                           ],
-                        )
+                        ),
+                      )
                       : Column(
                           children: [
                             _buildBentoCard(
