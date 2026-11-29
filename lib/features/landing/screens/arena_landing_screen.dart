@@ -2478,15 +2478,17 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
                         vertical: 16,
                       ),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFFF4B72), Color(0xFFFF6B4A)],
-                        ),
+                        color: const Color(0xFF0F172A),
                         borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFF10B981).withValues(alpha: 0.65),
+                          width: 1.5,
+                        ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.25),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
+                            color: Colors.black.withValues(alpha: 0.35),
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
                           ),
                         ],
                       ),
@@ -2870,15 +2872,7 @@ class _ArenaLandingScreenState extends State<ArenaLandingScreen> {
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            'ALL 10 COURTS & OPTICAL GATES OPERATIONAL 24/7',
-            style: AppTypography.ui(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w800,
-              color: luxuryVoltEmerald,
-              letterSpacing: 0.5,
-            ),
-          ),
+          const SizedBox.shrink(),
         ],
       ),
     );

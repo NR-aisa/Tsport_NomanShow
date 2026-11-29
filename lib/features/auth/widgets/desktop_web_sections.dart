@@ -44,104 +44,305 @@ class DesktopWebSections {
     required VoidCallback onChallengeTap,
     required VoidCallback onXpTap,
   }) {
-    final canvasBg = isDark ? const Color(0xFF090B10) : const Color(0xFFF8FAFC);
+    return _HomeDashboardView(
+      isDark: isDark,
+      onWalkInTap: onWalkInTap,
+      onPassTap: onPassTap,
+      onTvTap: onTvTap,
+      onTabChanged: onTabChanged,
+      onChallengeTap: onChallengeTap,
+      onXpTap: onXpTap,
+    );
+  }
+
+  static Widget _buildLegendDot(String label, Color color, Color textMuted) {
+    return Row(
+      children: [
+        Icon(Icons.circle, color: color, size: 7),
+        const SizedBox(width: 5),
+        Text(label, style: TextStyle(color: textMuted, fontSize: 11.5)),
+      ],
+    );
+  }
+
+  static Widget _buildBottomStatCard({
+    required String label,
+    required String value,
+    required String subtitle,
+    required Color cardBg,
+    required Color borderColor,
+    required Color textPrimary,
+    required Color textMuted,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: cardBg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: borderColor),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: TextStyle(color: textMuted, fontSize: 12)),
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: TextStyle(
+                color: textPrimary,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(subtitle, style: TextStyle(color: textMuted, fontSize: 11.5)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ============================================================
+  // COMPACT KPI CARD BUILDER
+  // ============================================================
+  static Widget _buildCompactKpiCard({
+    required String title,
+    required String value,
+    required String badge,
+    required Color accentColor,
+    required bool isDark,
+    required VoidCallback onTap,
+    bool isHighlighted = false,
+  }) {
+    final cardBg = isHighlighted
+        ? accentColor.withValues(alpha: isDark ? 0.12 : 0.08)
+        : (isDark ? const Color(0xFF12151F) : Colors.white);
+    final borderColor = isHighlighted
+        ? accentColor.withValues(alpha: 0.55)
+        : (isDark ? const Color(0x14FFFFFF) : const Color(0xFFE2E8F0));
+    final textPrimary = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textMuted = isDark ? const Color(0xFF8A99AD) : const Color(0xFF64748B);
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: cardBg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: borderColor, width: isHighlighted ? 1.5 : 1),
+        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  color: textMuted,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Text(
+                  badge,
+                  style: TextStyle(
+                    color: accentColor,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              color: textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+      ),
+    );
+  }
+
+  // ============================================================
+  // COMPACT 2-COLUMN COURTS GRID CARD
+  // ============================================================
+  static Widget _buildCompactCourtsGridCard(
+    BuildContext context, {
+    required bool isDark,
+    required VoidCallback onWalkInTap,
+    required VoidCallback onTvTap,
+  }) {
+    final cardBg = isDark ? const Color(0xFF12151F) : Colors.white;
+    final innerBg = isDark ? const Color(0xFF0D1018) : const Color(0xFFF8FAFC);
+    final borderColor = isDark ? const Color(0x14FFFFFF) : const Color(0xFFE2E8F0);
+    final textPrimary = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textMuted = isDark ? const Color(0xFF8A99AD) : const Color(0xFF64748B);
+    const emerald = Color(0xFF10B981);
+    const amber = Color(0xFFF59E0B);
+    const coral = Color(0xFFEF4444);
+
+    final courts = [
+      ('T01', 'Jason T. (Lvl 14)', 'IN PLAY', amber, false),
+      ('T02', 'Sara K. (Lvl 18)', 'IN PLAY', amber, false),
+      ('T03', 'Stiga Showdown 25', 'FREE', emerald, true),
+      ('T04', 'Jason 14 – 11 Alman', 'LIVE HUD', coral, false),
+      ('T05', 'Stiga Showdown 25', 'FREE', emerald, true),
+      ('T06', 'Butterfly Centrefold', 'FREE', emerald, true),
+      ('T07', 'Butterfly Centrefold', 'FREE', emerald, true),
+      ('T08', 'Nittaku Premium 25', 'FREE', emerald, true),
+    ];
 
     return Container(
-      color: canvasBg,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: cardBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ====================================================
-          // 1. TOP ROW: 3 BOLD, EYE-CATCHING METRIC CARDS
-          // ====================================================
-          SizedBox(
-            height: 120,
-            child: Row(
-              children: [
-                // CARD 1: VENUE AVAILABILITY
-                Expanded(
-                  child: _buildMetricCard(
-                    title: 'VENUE AVAILABILITY',
-                    value: '6 of 10 Free',
-                    badge: '↑ 2 tables freed up',
-                    badgeColor: isDark ? const Color(0xFF00D8A5) : const Color(0xFF0D9488),
-                    waveColor: isDark ? const Color(0xFF00D8A5) : const Color(0xFF0D9488),
-                    isDark: isDark,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    '10 Courts Live',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                // CARD 2: CENTRE COURT HUD (T04)
-                Expanded(
-                  child: _buildMetricCard(
-                    title: 'CENTRE COURT HUD (T04)',
-                    value: 'Jason 14 - 11 Alman',
-                    badge: '● Active Rally: 9 hits · Game 3',
-                    badgeColor: const Color(0xFF38BDF8),
-                    waveColor: const Color(0xFF38BDF8),
-                    isDark: isDark,
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: emerald.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Text(
+                      '6 FREE NOW',
+                      style: TextStyle(
+                        color: emerald,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                // CARD 3: LEAGUE PROGRESSION
-                Expanded(
-                  child: _buildMetricCard(
-                    title: 'LEAGUE PROGRESSION',
-                    value: '1,240 XP (#4 Rank)',
-                    badge: '↑ 155 XP to reach Top 3',
-                    badgeColor: isDark ? const Color(0xFFF59E0B) : const Color(0xFFD97706),
-                    waveColor: isDark ? const Color(0xFFF59E0B) : const Color(0xFFD97706),
-                    isDark: isDark,
-                  ),
-                ),
-              ],
-            ),
+                ],
+              ),
+              Text(
+                'Tap any free table to play →',
+                style: TextStyle(color: textMuted, fontSize: 11.5),
+              ),
+            ],
           ),
-
-          const SizedBox(height: 16),
-
-          // ====================================================
-          // 2. MIDDLE AREA: 10 COURTS TABLE + STACKED CARDS
-          // ====================================================
+          const SizedBox(height: 12),
           Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // LEFT: 10 COURTS LIVE ACTIVITY TABLE (Flex 65)
-                Expanded(
-                  flex: 65,
-                  child: _buildTenCourtActivityTable(
-                    context,
-                    isDark: isDark,
-                    onPassTap: onPassTap,
-                    onChallengeTap: onChallengeTap,
+            child: GridView.builder(
+              itemCount: courts.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 8,
+                childAspectRatio: 4.8,
+              ),
+              itemBuilder: (context, index) {
+                final c = courts[index];
+                final isFree = c.$5;
+                final accent = c.$4;
+                return InkWell(
+                  onTap: isFree ? onWalkInTap : onTvTap,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: innerBg,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: c.$1 == 'T04'
+                            ? coral.withValues(alpha: 0.45)
+                            : borderColor,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 38,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            c.$1,
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              fontFamily: 'monospace',
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            c.$2,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: textPrimary,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Text(
+                            c.$3,
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 16),
-                // RIGHT: STACKED ARENA PASSES & QUICK FUNCTIONS (Flex 35)
-                Expanded(
-                  flex: 35,
-                  child: InteractiveArenaPassDeck(
-                    isDark: isDark,
-                    onPassTap: onPassTap,
-                    onWalkInTap: onWalkInTap,
-                    onXpTap: onXpTap,
-                    onChallengeTap: onChallengeTap,
-                  ),
-                ),
-              ],
+                );
+              },
             ),
-          ),
-
-          const SizedBox(height: 14),
-
-          // ====================================================
-          // 3. BOTTOM ROW: QUICK CHALLENGE SPARRING RIVALS
-          // ====================================================
-          _buildQuickSparringRivalsRow(
-            context,
-            isDark: isDark,
-            onChallengeTap: onChallengeTap,
           ),
         ],
       ),
@@ -3908,6 +4109,562 @@ class _DesktopTelemetryView extends StatelessWidget {
             style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w700, color: accentColor),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+class _HomeDashboardView extends StatefulWidget {
+  final bool isDark;
+  final VoidCallback onWalkInTap;
+  final VoidCallback onPassTap;
+  final VoidCallback onTvTap;
+  final ValueChanged<String> onTabChanged;
+  final VoidCallback onChallengeTap;
+  final VoidCallback onXpTap;
+
+  const _HomeDashboardView({
+    required this.isDark,
+    required this.onWalkInTap,
+    required this.onPassTap,
+    required this.onTvTap,
+    required this.onTabChanged,
+    required this.onChallengeTap,
+    required this.onXpTap,
+  });
+
+  @override
+  State<_HomeDashboardView> createState() => _HomeDashboardViewState();
+}
+
+class _HomeDashboardViewState extends State<_HomeDashboardView> {
+  int _hoveredTableIndex = 2; // Default to T03 (Nearest)
+  int? _hoveredStatIndex;
+  int? _hoveredRivalIndex;
+  bool _playNowHovered = false;
+  bool _bookHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = widget.isDark;
+    final canvasBg = isDark ? const Color(0xFF080A0F) : const Color(0xFFF8FAFC);
+    final cardBg = isDark ? const Color(0xFF13161F) : Colors.white;
+    final borderColor = isDark ? const Color(0x14FFFFFF) : const Color(0xFFE2E8F0);
+    final textPrimary = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textMuted = isDark ? const Color(0xFF8A99AD) : const Color(0xFF64748B);
+    const emerald = Color(0xFF10B981);
+    const amber = Color(0xFFF59E0B);
+    const coral = Color(0xFFEF4444);
+
+    final tables = [
+      ('T01', 'Jason T. vs Sara K.', 'In play', amber, false, false),
+      ('T02', 'Nurul P. vs Mei R.', 'In play', amber, false, false),
+      ('T03', 'Nearest to you', 'Free', emerald, true, true),
+      ('T04', 'Jason 14 – 11 Alman', 'Live', coral, false, false),
+      ('T05', 'Ready', 'Free', emerald, true, false),
+      ('T06', 'Ready', 'Free', emerald, true, false),
+      ('T07', 'Ready', 'Free', emerald, true, false),
+      ('T08', 'Ready', 'Free', emerald, true, false),
+      ('T09', 'Ready', 'Free', emerald, true, false),
+      ('T10', 'Rajan M. vs Daniel L.', 'In play', amber, false, false),
+    ];
+
+    final rivals = [
+      (DemoAvatars.jason, 'Jason T.', 'Lvl 14', const Color(0xFF60A5FA)),
+      (DemoAvatars.sara, 'Sara K.', 'Lvl 18', const Color(0xFFA855F7)),
+      (DemoAvatars.nurul, 'Nurul P.', 'Lvl 11', const Color(0xFFF87171)),
+      (DemoAvatars.daniel, 'Daniel L.', 'Lvl 22', const Color(0xFFFBBF24)),
+      (DemoAvatars.mei, 'Mei R.', 'Lvl 19', const Color(0xFF38BDF8)),
+    ];
+
+    final activeTable = tables[_hoveredTableIndex];
+
+    return Container(
+      color: canvasBg,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 1. HERO CARD (DYNAMICALLY UPDATES ON TABLE HOVER)
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: borderColor),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Good evening, Alman',
+                          style: TextStyle(color: textMuted, fontSize: 13),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '6 of 10 tables free',
+                          style: TextStyle(
+                            color: textPrimary,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '${activeTable.$1} · ${activeTable.$2} (${activeTable.$3})',
+                          style: TextStyle(color: textMuted, fontSize: 13),
+                        ),
+                        const SizedBox(height: 20),
+                        Row(
+                          children: [
+                            MouseRegion(
+                              cursor: SystemMouseCursors.click,
+                              onEnter: (_) => setState(() => _playNowHovered = true),
+                              onExit: (_) => setState(() => _playNowHovered = false),
+                              child: GestureDetector(
+                                onTap: widget.onWalkInTap,
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 150),
+                                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+                                  decoration: BoxDecoration(
+                                    color: _playNowHovered
+                                        ? emerald
+                                        : (isDark ? Colors.white : const Color(0xFF0F172A)),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    'Play now',
+                                    style: TextStyle(
+                                      color: _playNowHovered
+                                          ? Colors.white
+                                          : (isDark ? Colors.black : Colors.white),
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            MouseRegion(
+                              cursor: SystemMouseCursors.click,
+                              onEnter: (_) => setState(() => _bookHovered = true),
+                              onExit: (_) => setState(() => _bookHovered = false),
+                              child: GestureDetector(
+                                onTap: () => widget.onTabChanged('radar'),
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 150),
+                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+                                  decoration: BoxDecoration(
+                                    color: _bookHovered
+                                        ? (isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFF1F5F9))
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: _bookHovered ? emerald : borderColor,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'Book a table',
+                                    style: TextStyle(
+                                      color: textPrimary,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 24),
+                  // Crisp Dynamic Table Graphic
+                  Expanded(
+                    flex: 5,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      height: 165,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF14533B),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: activeTable.$4, width: 2),
+                      ),
+                      child: Stack(
+                        children: [
+                          Center(
+                            child: Container(
+                              height: 1.5,
+                              color: Colors.white.withValues(alpha: 0.65),
+                            ),
+                          ),
+                          Center(
+                            child: Container(
+                              width: 3,
+                              color: Colors.white.withValues(alpha: 0.9),
+                            ),
+                          ),
+                          Positioned(
+                            left: 95,
+                            top: 54,
+                            child: Container(
+                              width: 14,
+                              height: 14,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFF59E0B),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            left: 14,
+                            top: 12,
+                            child: Text(
+                              'Table ${activeTable.$1.replaceAll('T0', '').replaceAll('T', '')} · ${activeTable.$2}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            right: 12,
+                            top: 10,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.45),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.circle, color: activeTable.$4, size: 7),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    activeTable.$3,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // 2. TABLES (5x2 GRID) + ARENA PASSES & MEMBERSHIP
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 65,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Tables',
+                            style: TextStyle(
+                              color: textPrimary,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              DesktopWebSections._buildLegendDot('Free', emerald, textMuted),
+                              const SizedBox(width: 14),
+                              DesktopWebSections._buildLegendDot('In play', amber, textMuted),
+                              const SizedBox(width: 14),
+                              DesktopWebSections._buildLegendDot('Live match', coral, textMuted),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: tables.length,
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 5,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                          childAspectRatio: 1.55,
+                        ),
+                        itemBuilder: (context, index) {
+                          final t = tables[index];
+                          final accent = t.$4;
+                          final isFree = t.$5;
+                          final isHovered = _hoveredTableIndex == index;
+
+                          return MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            onEnter: (_) => setState(() => _hoveredTableIndex = index),
+                            child: GestureDetector(
+                              onTap: isFree ? widget.onWalkInTap : widget.onTvTap,
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 140),
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: accent.withValues(alpha: isHovered ? 0.18 : (isDark ? 0.09 : 0.07)),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: isHovered ? accent : accent.withValues(alpha: 0.32),
+                                    width: isHovered ? 1.8 : 1,
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          t.$1,
+                                          style: TextStyle(
+                                            color: textPrimary,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        Icon(Icons.circle, color: accent, size: 7),
+                                      ],
+                                    ),
+                                    Text(
+                                      t.$2,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(color: textMuted, fontSize: 11),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  flex: 35,
+                  child: SizedBox(
+                    height: 460,
+                    child: InteractiveArenaPassDeck(
+                      isDark: isDark,
+                      onPassTap: widget.onPassTap,
+                      onWalkInTap: widget.onWalkInTap,
+                      onXpTap: widget.onXpTap,
+                      onChallengeTap: widget.onChallengeTap,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 18),
+
+            // 3. 3 BOTTOM METRIC CARDS WITH HOVER
+            Row(
+              children: [
+                _buildHoverStatCard(
+                  index: 0,
+                  label: 'Your rank',
+                  value: '#4',
+                  subtitle: 'Top 3 is 155 XP away',
+                  accent: amber,
+                  cardBg: cardBg,
+                  borderColor: borderColor,
+                  textPrimary: textPrimary,
+                  textMuted: textMuted,
+                  onTap: widget.onXpTap,
+                ),
+                const SizedBox(width: 14),
+                _buildHoverStatCard(
+                  index: 1,
+                  label: 'Season points',
+                  value: '1,240 XP',
+                  subtitle: 'Keep climbing',
+                  accent: emerald,
+                  cardBg: cardBg,
+                  borderColor: borderColor,
+                  textPrimary: textPrimary,
+                  textMuted: textMuted,
+                  onTap: widget.onXpTap,
+                ),
+                const SizedBox(width: 14),
+                _buildHoverStatCard(
+                  index: 2,
+                  label: 'Next match',
+                  value: 'Today, 7:00 pm',
+                  subtitle: 'Table 3 with Sara K.',
+                  accent: const Color(0xFF38BDF8),
+                  cardBg: cardBg,
+                  borderColor: borderColor,
+                  textPrimary: textPrimary,
+                  textMuted: textMuted,
+                  onTap: widget.onPassTap,
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 14),
+
+            // 4. CHALLENGE A RIVAL STRIP WITH REAL PORTRAITS & HOVER
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: borderColor),
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    'Challenge a rival',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 28),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(rivals.length, (i) {
+                        final r = rivals[i];
+                        final isHovered = _hoveredRivalIndex == i;
+                        return MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          onEnter: (_) => setState(() => _hoveredRivalIndex = i),
+                          onExit: (_) => setState(() => _hoveredRivalIndex = null),
+                          child: GestureDetector(
+                            onTap: widget.onChallengeTap,
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 140),
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: isHovered ? r.$4.withValues(alpha: 0.12) : Colors.transparent,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: isHovered ? r.$4.withValues(alpha: 0.5) : Colors.transparent,
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 16,
+                                    backgroundImage: AssetImage(r.$1),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        r.$2,
+                                        style: TextStyle(
+                                          color: textPrimary,
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Text(
+                                        r.$3,
+                                        style: TextStyle(color: textMuted, fontSize: 10.5),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHoverStatCard({
+    required int index,
+    required String label,
+    required String value,
+    required String subtitle,
+    required Color accent,
+    required Color cardBg,
+    required Color borderColor,
+    required Color textPrimary,
+    required Color textMuted,
+    required VoidCallback onTap,
+  }) {
+    final isHovered = _hoveredStatIndex == index;
+    return Expanded(
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hoveredStatIndex = index),
+        onExit: (_) => setState(() => _hoveredStatIndex = null),
+        child: GestureDetector(
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: isHovered ? accent.withValues(alpha: 0.08) : cardBg,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: isHovered ? accent : borderColor),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: TextStyle(color: textMuted, fontSize: 12)),
+                const SizedBox(height: 6),
+                Text(
+                  value,
+                  style: TextStyle(
+                    color: isHovered ? accent : textPrimary,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(subtitle, style: TextStyle(color: textMuted, fontSize: 11.5)),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

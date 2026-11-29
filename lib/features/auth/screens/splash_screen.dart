@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:web/web.dart' as web;
 import '../../../core/session/demo_avatars.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -37,6 +38,19 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    if (kIsWeb) {
+      final initialPath = web.window.location.pathname.replaceAll('/', '');
+      if (initialPath.isNotEmpty) {
+        _activeTab = initialPath;
+      }
+      web.window.onPopState.listen((_) {
+        if (!mounted) return;
+        final path = web.window.location.pathname.replaceAll('/', '');
+        setState(() {
+          _activeTab = path.isEmpty ? 'landing' : path;
+        });
+      });
+    }
     // Phase 4: first-run coachmark tour, shown once per session over the
     // real home UI (Toby pattern — teach inside the product, briefly).
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -64,6 +78,12 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _onNavChange(String id) {
     setState(() => _activeTab = id);
+    if (kIsWeb) {
+      final targetPath = id == 'landing' ? '/' : '/$id';
+      if (web.window.location.pathname != targetPath) {
+        web.window.history.pushState(null, '', targetPath);
+      }
+    }
     if (!ViewportController.isWeb && MediaQuery.of(context).size.width < 900) {
       if (id == 'tv') {
         Navigator.of(context).push(

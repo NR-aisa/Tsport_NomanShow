@@ -1301,49 +1301,126 @@ class _GamificationPathScreenState extends State<GamificationPathScreen> with Ti
           ),
           const SizedBox(height: 20),
 
-          // Daily Drill CTA Card
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: AppColors.paddleBlack,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.slate600, width: 1.5),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Daily Warmup Drill',
-                  style: AppTypography.ui(fontSize: 14, fontWeight: FontWeight.w900, color: Colors.white),
+          // Responsive Desktop vs Mobile Skill Drills Layout
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isDesktop = constraints.maxWidth >= 860;
+              final dailyCard = Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: AppColors.paddleBlack,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.slate600, width: 1.5),
                 ),
-                const SizedBox(height: 4),
-                Text('Rally 50 balls with Robot Trainer at Table T1', style: AppTypography.ui(fontSize: 11, color: AppColors.textSecondary)),
-                const SizedBox(height: 14),
-
-                TactileButton.blue(
-                  text: 'Start Drill · +20 XP',
-                  onPressed: () => AppNavigator.toTables(context),
-                  height: 44,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: AppColors.ittfTableBorder.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            'DAILY FEATURED · +20 XP',
+                            style: AppTypography.ui(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.ittfTableBorder,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'Daily Warmup Drill',
+                          style: AppTypography.ui(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Rally 50 balls with Robot Trainer at Table T1',
+                          style: AppTypography.ui(fontSize: 12.5, color: AppColors.textSecondary),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    TactileButton.blue(
+                      text: 'Start Drill · +20 XP',
+                      onPressed: () => AppNavigator.toTables(context),
+                      height: 44,
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
+              );
 
-          // Skill Practice List (From Image 4)
-          Text(
-            'SKILL DRILLS MATRIX',
-            style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.textSecondary, letterSpacing: 0.8),
-          ),
-          const SizedBox(height: 10),
+              final drills = [
+                ('Mistake Review & Match Replay', 'Analyze lost points from yesterday', Icons.replay_rounded, AppColors.radiantGold),
+                ('Forehand Top-Spin Power Drill', 'Speed target training at Table T3', Icons.flash_on_rounded, AppColors.ittfTableBorder),
+                ('Backhand Slice & Return Practice', 'Master defensive underspin returns', Icons.shield_rounded, AppColors.voltLime),
+                ('Solo Robot Ball Machine Session', 'Book 30 mins solo drill', Icons.smart_toy_rounded, AppColors.amethystPurple),
+              ];
 
-          _buildSkillDrillTile('Mistake Review & Match Replay', 'Analyze lost points from yesterday', Icons.replay_rounded, AppColors.radiantGold),
-          const SizedBox(height: 10),
-          _buildSkillDrillTile('Forehand Top-Spin Power Drill', 'Speed target training at Table T3', Icons.flash_on_rounded, AppColors.ittfTableBorder),
-          const SizedBox(height: 10),
-          _buildSkillDrillTile('Backhand Slice & Return Practice', 'Master defensive underspin returns', Icons.shield_rounded, AppColors.voltLime),
-          const SizedBox(height: 10),
-          _buildSkillDrillTile('Solo Robot Ball Machine Session', 'Book 30 mins solo drill', Icons.smart_toy_rounded, AppColors.amethystPurple),
+              if (!isDesktop) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    dailyCard,
+                    const SizedBox(height: 20),
+                    Text(
+                      'SKILL DRILLS MATRIX',
+                      style: AppTypography.ui(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.textSecondary, letterSpacing: 0.8),
+                    ),
+                    const SizedBox(height: 10),
+                    ...drills.map((d) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _buildSkillDrillTile(d.$1, d.$2, d.$3, d.$4),
+                    )),
+                  ],
+                );
+              }
+
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 4, child: dailyCard),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    flex: 6,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'SKILL DRILLS MATRIX',
+                          style: AppTypography.ui(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.textSecondary, letterSpacing: 0.8),
+                        ),
+                        const SizedBox(height: 12),
+                        GridView.count(
+                          crossAxisCount: 2,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 2.2,
+                          children: drills
+                              .map((d) => _HoverableSkillDrillCard(
+                                    title: d.$1,
+                                    subtitle: d.$2,
+                                    icon: d.$3,
+                                    color: d.$4,
+                                    onTap: () => AppNavigator.toTables(context),
+                                  ))
+                              .toList(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
           const SizedBox(height: 24),
         ],
       ),
@@ -1395,6 +1472,115 @@ class _GamificationPathScreenState extends State<GamificationPathScreen> with Ti
           ),
           Icon(Icons.arrow_forward_ios_rounded, color: AppColors.textSecondary, size: 14),
         ],
+      ),
+    );
+  }
+}
+
+
+class _HoverableSkillDrillCard extends StatefulWidget {
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _HoverableSkillDrillCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  State<_HoverableSkillDrillCard> createState() =>
+      _HoverableSkillDrillCardState();
+}
+
+class _HoverableSkillDrillCardState extends State<_HoverableSkillDrillCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOutCubic,
+          transform: Matrix4.translationValues(0, _hovered ? -2 : 0, 0),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: _hovered ? const Color(0xFF1A1F2E) : AppColors.paddleBlack,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: _hovered
+                  ? widget.color.withValues(alpha: 0.7)
+                  : AppColors.slate600.withValues(alpha: 0.6),
+              width: 1.5,
+            ),
+            boxShadow: _hovered
+                ? [
+                    BoxShadow(
+                      color: widget.color.withValues(alpha: 0.16),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ]
+                : [],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: widget.color.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(widget.icon, color: widget.color, size: 22),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      widget.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.ui(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      widget.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.ui(
+                        fontSize: 11.5,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 14,
+                color: _hovered ? widget.color : AppColors.textSecondary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
