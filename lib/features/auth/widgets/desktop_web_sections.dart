@@ -3518,52 +3518,6 @@ class _DesktopTelemetryView extends StatelessWidget {
 
                       // Tymewise Vertical Hourly Bar Chart
                       _buildCrowdPatternChart(isDark: isDark),
-                      const SizedBox(height: 20),
-
-                      // Schedule Phase Tags Row (Clean Saas Badges)
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _buildScheduleTag(
-                              timeRange: '12 AM – 8 AM',
-                              title: 'MIDNIGHT CHILL',
-                              subtitle: 'Happy Hour 50% Off Pass',
-                              color: coralRose,
-                              isDark: isDark,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: _buildScheduleTag(
-                              timeRange: '8 AM – 4 PM',
-                              title: 'DAY OPEN PLAY',
-                              subtitle: 'Solo Robot Practice • Free Tables',
-                              color: electricBlue,
-                              isDark: isDark,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: _buildScheduleTag(
-                              timeRange: '4 PM – 8 PM',
-                              title: 'AFTER-WORK MATCHES',
-                              subtitle: 'Casual 1v1 Sparring & Groups',
-                              color: voltEmerald,
-                              isDark: isDark,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: _buildScheduleTag(
-                              timeRange: '8 PM – 11 PM',
-                              title: 'PEAK RUSH HOUR',
-                              subtitle: 'Olympic League Matches',
-                              color: amberGold,
-                              isDark: isDark,
-                            ),
-                          ),
-                        ],
-                      ),
                     ],
                   ),
                 ),
