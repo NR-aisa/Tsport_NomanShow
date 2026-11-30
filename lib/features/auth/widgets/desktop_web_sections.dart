@@ -3523,169 +3523,78 @@ class _DesktopTelemetryView extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
 
-                // 4. BOTTOM 50/50 SPLIT: AUTONOMOUS HARDWARE & LIVE CHECK-IN FEED
+                // 4. COMPACT 2-CARD SUMMARY (SYSTEMS + LATEST CHECK-IN)
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // LEFT COLUMN: AUTONOMOUS HARDWARE SUBSYSTEMS
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                         decoration: BoxDecoration(
                           color: cardBg,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: cardBorder),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    const Icon(Icons.memory_rounded, size: 16, color: electricBlue),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Autonomous Subsystems',
-                                      style: AppTypography.ui(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w800,
-                                        color: textPrimary,
-                                      ),
-                                    ),
-                                  ],
+                                Text(
+                                  'Arena Systems',
+                                  style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w700, color: textPrimary),
                                 ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: voltEmerald.withValues(alpha: 0.1),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: Text(
-                                    '100% HEALTHY',
-                                    style: AppTypography.ui(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      color: voltEmerald,
-                                    ),
-                                  ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  'Turnstiles, AI Cameras & Ball Feeders',
+                                  style: AppTypography.ui(fontSize: 11.5, color: textSecondary),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 14),
-                            _buildHardwareRow(
-                              title: 'Turnstile Gates (1 & 2)',
-                              desc: 'Optical QR reader • Anti-tailgating active',
-                              statusText: 'GATE 1 & 2 ONLINE',
-                              statusColor: voltEmerald,
-                              isDark: isDark,
-                            ),
-                            const SizedBox(height: 8),
-                            _buildHardwareRow(
-                              title: 'Optical Radar & AI Cameras',
-                              desc: '60 FPS smash velocity • Ball trajectory model',
-                              statusText: 'ACTIVE ON T04',
-                              statusColor: electricBlue,
-                              isDark: isDark,
-                            ),
-                            const SizedBox(height: 8),
-                            _buildHardwareRow(
-                              title: 'Robot Ball Feeders',
-                              desc: 'Courts T08 & T10 • DHS 3-Star automated cycle',
-                              statusText: 'ARMED & READY',
-                              statusColor: amberGold,
-                              isDark: isDark,
-                            ),
-                            const SizedBox(height: 8),
-                            _buildHardwareRow(
-                              title: 'Climate & Neutral Lighting',
-                              desc: 'Dual inverter chillers • Shadowless 5000K white',
-                              statusText: '23.0°C / 480 LUX',
-                              statusColor: textPrimary,
-                              isDark: isDark,
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: voltEmerald.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                '100% ONLINE',
+                                style: AppTypography.ui(fontSize: 10.5, fontWeight: FontWeight.w800, color: voltEmerald),
+                              ),
                             ),
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(width: 16),
-
-                    // RIGHT COLUMN: LIVE ARENA CHECK-IN & MATCH ACTIVITY FEED
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                         decoration: BoxDecoration(
                           color: cardBg,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: cardBorder),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    const Icon(Icons.history_rounded, size: 16, color: voltEmerald),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Live Arena Check-In Feed',
-                                      style: AppTypography.ui(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w800,
-                                        color: textPrimary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
                                 Text(
-                                  'REAL-TIME SYNC',
-                                  style: AppTypography.ui(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                    color: textMuted,
-                                    letterSpacing: 0.5,
-                                  ),
+                                  'Latest Check-In · Jason T.',
+                                  style: AppTypography.ui(fontSize: 13, fontWeight: FontWeight.w700, color: textPrimary),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  'Unlocked Gate 1 via Dynamic QR',
+                                  style: AppTypography.ui(fontSize: 11.5, color: textSecondary),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 14),
-                            _buildFeedRow(
-                              avatar: 'JT',
-                              name: 'Jason T. (Lvl 14)',
-                              action: 'Unlocked Gate 1 Turnstile via Dynamic QR',
-                              timeAgo: '2m ago',
-                              accentColor: voltEmerald,
-                              isDark: isDark,
-                            ),
-                            const SizedBox(height: 8),
-                            _buildFeedRow(
-                              avatar: '04',
-                              name: 'Court T04 Match Active',
-                              action: 'Jason T. vs Alman R. (Game 3 • 14 - 11)',
-                              timeAgo: '5m ago',
-                              accentColor: electricBlue,
-                              isDark: isDark,
-                            ),
-                            const SizedBox(height: 8),
-                            _buildFeedRow(
-                              avatar: 'SK',
-                              name: 'Sara K. (Lvl 18)',
-                              action: 'Dispensed 10 Balls at Robot Trainer T08',
-                              timeAgo: '12m ago',
-                              accentColor: amberGold,
-                              isDark: isDark,
-                            ),
-                            const SizedBox(height: 8),
-                            _buildFeedRow(
-                              avatar: 'AI',
-                              name: 'Tournament Court T01',
-                              action: 'Optical Radar calibration completed (60 FPS)',
-                              timeAgo: '19m ago',
-                              accentColor: textSecondary,
-                              isDark: isDark,
+                            Text(
+                              '2m ago',
+                              style: AppTypography.ui(fontSize: 11.5, fontWeight: FontWeight.w700, color: voltEmerald),
                             ),
                           ],
                         ),
